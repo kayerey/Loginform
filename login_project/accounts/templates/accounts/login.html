@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - KAYE</title>
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#222" stroke-width="1.5">
+                    <path d="M20 3 L35 11 L20 19 L5 11 Z"/>
+                    <path d="M5 21 L20 29 L35 21"/>
+                    <path d="M5 28 L20 36 L35 28"/>
+                </svg>
+                <div class="logo-name">KAYE</div>
+            </div>
+
+            <h1>Login</h1>
+            <p class="subtitle">Welcome back. Please sign in.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+
+                <p class="forgot"><a href="#">Forgot password?</a></p>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="bottom-text">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - KAYE</title>
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#222" stroke-width="1.5">
+                    <path d="M20 3 L35 11 L20 19 L5 11 Z"/>
+                    <path d="M5 21 L20 29 L35 21"/>
+                    <path d="M5 28 L20 36 L35 28"/>
+                </svg>
+                <div class="logo-name">KAYE</div>
+            </div>
+
+            <h1>Dashboard</h1>
+            <p class="subtitle">Welcome, {{ user.first_name|default:user.username }}!</p>
+
+            <p>You are logged in. This is a temporary page.</p>
+
+            <a class="logout-button" href="{% url 'logout' %}">Logout</a>
+
+        </div>
+    </div>
+</body>
+</html>
